@@ -1,0 +1,36 @@
+{
+  "language": "JavaScript (ESM)",
+  "platform": "Node.js >=20",
+  "project_shape": "library",
+  "source_extensions": [
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "npm run build",
+  "workflow_checks": [
+    {
+      "workflow_id": "reference",
+      "command": "node examples/workflows.js reference"
+    },
+    {
+      "workflow_id": "order",
+      "command": "node examples/workflows.js order"
+    },
+    {
+      "workflow_id": "gradients",
+      "command": "node examples/workflows.js gradients"
+    },
+    {
+      "workflow_id": "ownership",
+      "command": "node examples/workflows.js ownership"
+    },
+    {
+      "workflow_id": "masks",
+      "command": "node examples/workflows.js masks"
+    },
+    {
+      "workflow_id": "saturated",
+      "command": "node examples/workflows.js saturated"
+    }
+  ]
+}

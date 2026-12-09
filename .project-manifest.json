@@ -1,0 +1,344 @@
+{
+  "name": "Pair Meridian",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "accumulator",
+      "paths": [
+        "src/accumulator.js"
+      ],
+      "responsibility": "导出 Sum"
+    },
+    {
+      "id": "assemble",
+      "paths": [
+        "src/assemble.js"
+      ],
+      "responsibility": "导出 assemble"
+    },
+    {
+      "id": "compare-results",
+      "paths": [
+        "src/compare-results.js"
+      ],
+      "responsibility": "导出 compareBatches"
+    },
+    {
+      "id": "coverage",
+      "paths": [
+        "src/coverage.js"
+      ],
+      "responsibility": "导出 coverage"
+    },
+    {
+      "id": "dense-direction",
+      "paths": [
+        "src/dense-direction.js"
+      ],
+      "responsibility": "导出 denseDirection"
+    },
+    {
+      "id": "dense-row",
+      "paths": [
+        "src/dense-row.js"
+      ],
+      "responsibility": "导出 denseRow"
+    },
+    {
+      "id": "directional",
+      "paths": [
+        "src/directional.js"
+      ],
+      "responsibility": "导出 directional"
+    },
+    {
+      "id": "eligibility",
+      "paths": [
+        "src/eligibility.js"
+      ],
+      "responsibility": "导出 eligibleTiles"
+    },
+    {
+      "id": "gradient-buffer",
+      "paths": [
+        "src/gradient-buffer.js"
+      ],
+      "responsibility": "导出 buffer、addScaled"
+    },
+    {
+      "id": "gradient-check",
+      "paths": [
+        "src/gradient-check.js"
+      ],
+      "responsibility": "导出 finiteDifference"
+    },
+    {
+      "id": "gradient-tile",
+      "paths": [
+        "src/gradient-tile.js"
+      ],
+      "responsibility": "导出 pairDerivative"
+    },
+    {
+      "id": "index",
+      "paths": [
+        "src/index.js"
+      ],
+      "responsibility": "公开 ESM API"
+    },
+    {
+      "id": "log-sum",
+      "paths": [
+        "src/log-sum.js"
+      ],
+      "responsibility": "导出 LogMass"
+    },
+    {
+      "id": "normalize-gradient",
+      "paths": [
+        "src/normalize-gradient.js"
+      ],
+      "responsibility": "导出 projectGradient"
+    },
+    {
+      "id": "normalizer",
+      "paths": [
+        "src/normalizer.js"
+      ],
+      "responsibility": "导出 normalizer"
+    },
+    {
+      "id": "objective",
+      "paths": [
+        "src/objective.js"
+      ],
+      "responsibility": "导出 objective"
+    },
+    {
+      "id": "options",
+      "paths": [
+        "src/options.js"
+      ],
+      "responsibility": "导出 settings"
+    },
+    {
+      "id": "perturbation",
+      "paths": [
+        "src/perturbation.js"
+      ],
+      "responsibility": "导出 perturbed"
+    },
+    {
+      "id": "reconcile",
+      "paths": [
+        "src/reconcile.js"
+      ],
+      "responsibility": "导出 collectCoordinates、compareCoordinates"
+    },
+    {
+      "id": "reference",
+      "paths": [
+        "src/reference.js"
+      ],
+      "responsibility": "导出 denseReference"
+    },
+    {
+      "id": "registry",
+      "paths": [
+        "src/registry.js"
+      ],
+      "responsibility": "导出 identities"
+    },
+    {
+      "id": "relations",
+      "paths": [
+        "src/relations.js"
+      ],
+      "responsibility": "导出 relations"
+    },
+    {
+      "id": "report",
+      "paths": [
+        "src/report.js"
+      ],
+      "responsibility": "导出 shardGradients"
+    },
+    {
+      "id": "row-loss",
+      "paths": [
+        "src/row-loss.js"
+      ],
+      "responsibility": "导出 rowLoss"
+    },
+    {
+      "id": "shards",
+      "paths": [
+        "src/shards.js"
+      ],
+      "responsibility": "导出 unpackShards"
+    },
+    {
+      "id": "similarity",
+      "paths": [
+        "src/similarity.js"
+      ],
+      "responsibility": "导出 dot、logit"
+    },
+    {
+      "id": "tiles",
+      "paths": [
+        "src/tiles.js"
+      ],
+      "responsibility": "导出 scoredTiles"
+    },
+    {
+      "id": "tower",
+      "paths": [
+        "src/tower.js"
+      ],
+      "responsibility": "导出 tower"
+    },
+    {
+      "id": "unit",
+      "paths": [
+        "src/unit.js"
+      ],
+      "responsibility": "导出 unit"
+    },
+    {
+      "id": "vector",
+      "paths": [
+        "src/vector.js"
+      ],
+      "responsibility": "导出 readVector"
+    },
+    {
+      "id": "weights",
+      "paths": [
+        "src/weights.js"
+      ],
+      "responsibility": "导出 sampleWeight"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "reference",
+      "name": "分块目标与密集参照",
+      "module_ids": [
+        "assemble",
+        "directional",
+        "normalizer",
+        "dense-direction"
+      ],
+      "steps": [
+        "建立跨分片多正例",
+        "分别用分块和密集计算整批损失"
+      ],
+      "success": "绝对误差低于 1e-10",
+      "failure": "非法引用在计算前被拒绝",
+      "verification": "node examples/workflows.js reference",
+      "entry": "node examples/workflows.js reference"
+    },
+    {
+      "id": "order",
+      "name": "分片次序与分块规模对照",
+      "module_ids": [
+        "shards",
+        "tiles",
+        "report",
+        "compare-results"
+      ],
+      "steps": [
+        "更换分片次序和块大小",
+        "按全局身份对齐报告"
+      ],
+      "success": "损失和两侧嵌入梯度一致",
+      "failure": "身份无法对应时比较失败",
+      "verification": "node examples/workflows.js order",
+      "entry": "node examples/workflows.js order"
+    },
+    {
+      "id": "gradients",
+      "name": "解析梯度与有限差分核对",
+      "module_ids": [
+        "gradient-tile",
+        "normalize-gradient",
+        "gradient-check",
+        "perturbation"
+      ],
+      "steps": [
+        "分别扰动两侧原坐标",
+        "对比 21 个梯度分量"
+      ],
+      "success": "误差低于 2e-8",
+      "failure": "差分调用拒绝不存在的坐标身份",
+      "verification": "node examples/workflows.js gradients",
+      "entry": "node examples/workflows.js gradients"
+    },
+    {
+      "id": "ownership",
+      "name": "单向目标仍回传候选侧贡献",
+      "module_ids": [
+        "options",
+        "coverage",
+        "gradient-tile",
+        "report"
+      ],
+      "steps": [
+        "仅启用左查询方向",
+        "按原分片收集双侧梯度"
+      ],
+      "success": "右侧负例得到梯度且右查询损失为空",
+      "failure": "有目标权重却无活跃查询时拒绝",
+      "verification": "node examples/workflows.js ownership",
+      "entry": "node examples/workflows.js ownership"
+    },
+    {
+      "id": "masks",
+      "name": "关系一致性校验",
+      "module_ids": [
+        "assemble",
+        "registry",
+        "relations",
+        "eligibility"
+      ],
+      "steps": [
+        "解析两侧身份与正例",
+        "核对屏蔽项和目标身份"
+      ],
+      "success": "只允许已登记且可见的正例",
+      "failure": "屏蔽正例或引用缺失均失败",
+      "verification": "node examples/workflows.js masks",
+      "entry": "node examples/workflows.js masks"
+    },
+    {
+      "id": "saturated",
+      "name": "小温度下的稳定归一化",
+      "module_ids": [
+        "options",
+        "similarity",
+        "log-sum",
+        "row-loss"
+      ],
+      "steps": [
+        "把内积放大",
+        "计算逐行稳定负对数损失"
+      ],
+      "success": "结果有限且与密集参照相符",
+      "failure": "非法温度在构建选项时拒绝",
+      "verification": "node examples/workflows.js saturated",
+      "entry": "node examples/workflows.js saturated"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "多正例概率质量、目标混合与身份梯度",
+      "分块目标与密集参照",
+      "分片次序与分块规模对照",
+      "解析梯度与有限差分核对",
+      "单向目标仍回传候选侧贡献",
+      "关系一致性校验",
+      "小温度下的稳定归一化"
+    ]
+  }
+}
