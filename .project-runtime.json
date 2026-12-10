@@ -21,6 +21,10 @@
       "command": "node examples/workflows.js gradients"
     },
     {
+      "workflow_id": "probe",
+      "command": "node examples/workflows.js probe"
+    },
+    {
       "workflow_id": "ownership",
       "command": "node examples/workflows.js ownership"
     },

@@ -70,7 +70,22 @@
       "paths": [
         "src/gradient-check.js"
       ],
-      "responsibility": "导出 finiteDifference"
+      "responsibility": "导出 finiteDifference 与坐标核对器别名"
+    },
+    {
+      "id": "coordinate-check",
+      "paths": [
+        "src/coordinate-check.js"
+      ],
+      "responsibility": "导出 checkCoordinate：按实际两侧坐标从完整批次损失核对单坐标变化并报告可核对性"
+    },
+    {
+      "id": "coordinate-alias",
+      "paths": [
+        "src/coordinate-probe.js",
+        "src/gradient-verifier.js"
+      ],
+      "responsibility": "坐标核对器的路径稳定别名入口"
     },
     {
       "id": "gradient-tile",
@@ -126,7 +141,7 @@
       "paths": [
         "src/perturbation.js"
       ],
-      "responsibility": "导出 perturbed"
+      "responsibility": "导出 perturbed、placedCoordinate"
     },
     {
       "id": "reconcile",
@@ -274,6 +289,24 @@
       "failure": "差分调用拒绝不存在的坐标身份",
       "verification": "node examples/workflows.js gradients",
       "entry": "node examples/workflows.js gradients"
+    },
+    {
+      "id": "probe",
+      "name": "单坐标实际两侧坐标核对",
+      "module_ids": [
+        "coordinate-check",
+        "gradient-check",
+        "perturbation",
+        "reference"
+      ],
+      "steps": [
+        "指定塔、样本身份与原坐标，从完整批次损失独立核对",
+        "按上限内实际达到的两侧坐标计算变化率并报告坐标与可核对性"
+      ],
+      "success": "普通坐标变化率与解析梯度一致；饱和精确等损失与细微非零变化可区分",
+      "failure": "上限内找不到两侧合法且异于原值的坐标时明确报告 unverifiable",
+      "verification": "node examples/workflows.js probe",
+      "entry": "node examples/workflows.js probe"
     },
     {
       "id": "ownership",
